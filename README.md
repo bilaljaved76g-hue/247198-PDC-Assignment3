@@ -33,3 +33,9 @@ report/                  final Word report
 tools/                   annotation helpers
 ```
 
+## Environment
+
+- Windows 11, Temurin JDK 21, Eclipse IDE for Java Developers 2020-06
+- MPJ Express 0.44 at `C:\MPJLab\MPJ\mpj-v0_44` (MPJ_HOME)
+- MPJ Express Debugger plugin 1.0.0
+
