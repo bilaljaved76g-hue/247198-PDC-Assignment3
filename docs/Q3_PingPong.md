@@ -25,3 +25,9 @@
 | Send/Recv (and Isend/Irecv) matched by source, destination and tag. | Bcast, Scatter, Gather, Reduce, Allreduce, Barrier ... no tags. |
 | Programmer controls the order and pairing of messages. | Library uses optimised algorithms (MST/bucket trees in MPJ Express). |
 
+## 3.4 Predefined Communicators
+
+- **MPI_COMM_WORLD (MPI.COMM_WORLD):** contains every process started by mpjrun; ranks 0 ... np-1. Used for almost all communication.
+- **MPI_COMM_SELF (MPI.COMM_SELF):** contains only the calling process (size 1). Useful for libraries or I/O that must run per process.
+- **MPI_COMM_NULL:** the null/invalid communicator handle. It is returned, for example, to a process that is excluded from a new communicator (Split with MPI.UNDEFINED); in MPJ Express this is represented by a null reference and must not be used for communication.
+
