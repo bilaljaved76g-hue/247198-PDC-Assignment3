@@ -111,3 +111,20 @@ For this single-PC test cluster the file contains one line: localhost.
 
 ![DeviceInfo Output in Eclipse](../screenshots/annotated/e_q2_out.png)
 
+## 2.6 Enabling Log Levels
+
+| Component | Property in %MPJ_HOME%\conf\mpjexpress.conf | Log file |
+|---|---|---|
+| mpjrun script | mpjexpress.mpjrun.loglevel = DEBUG | mpjrun.log in the current directory |
+| Core library | mpjexpress.mpi.loglevel = DEBUG | %MPJ_HOME%\logs\<user>-mpj-<rank>.log |
+| MPJ daemons | mpjexpress.mpjdaemon.loglevel = DEBUG | %MPJ_HOME%\logs\daemon-<machine>.log |
+
+The three properties were changed from OFF to DEBUG, the runtime was used, and the original OFF values were restored afterwards.
+
+**DEBUG Logging Enabled and Log Files Generated**
+
+*Now we perform:* Showed the DEBUG log levels, ran a job and listed the log files that were produced.  
+*Important (boxed in red):* The three DEBUG properties and the mpjrun.log, daemon-zyx.log and zyx74-mpj-<rank>.log files.
+
+![DEBUG Logging Enabled and Log Files Generated](../screenshots/annotated/q2_logging.png)
+
