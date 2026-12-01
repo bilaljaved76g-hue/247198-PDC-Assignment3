@@ -84,3 +84,11 @@
 
 ![Project Structure in the Package Explorer](../screenshots/annotated/e_03.png)
 
+## 1.4 Configuring a Multicore Run Configuration
+
+Select the class, open Run → Run Configurations, double-click MPJExpress Application to create a configuration, and fill the tabs:
+
+- **Main tab:** Project = 247198JAVA and Main class = the class to run.
+- **MPJ Parameters tab:** np = number of processes (4 here), dev = multicore, and MPJ_HOME = C:\MPJLab\MPJ\mpj-v0_44 (the environment path is mandatory; the dialog shows "MPJ_HOME is mandatory").
+- Press Apply, then Run. In the multicore device each MPJ process is a Java thread inside one JVM.
+
