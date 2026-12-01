@@ -15,3 +15,45 @@
 
 ![Verifying the Prerequisites](../screenshots/annotated/q1_prereq.png)
 
+## 1.2 Installing the MPJ Express Debugger Plugin
+
+1. Unpack the MPJ Express Debugger package (debugger.zip) with Expand-Archive or any unzip tool; it produces the folder MPJ_Express_Debugger containing MPJ_Express_Debugger_1.0.0.jar.
+2. Copy the JAR into the plugins directory of Eclipse: copy MPJ_Express_Debugger_1.0.0.jar C:\MPJLab\Eclipse\eclipse\plugins\.
+3. Launch Eclipse with Administrator privileges: right-click eclipse.exe and choose Run as administrator (optionally start it once with eclipse.exe -clean so the plugin cache is rebuilt). Administrator mode lets Eclipse register the new bundle when its folder is write-protected. In this setup Eclipse lives in the user-writable C:\MPJLab folder, so the plugin was also picked up by a normal start.
+4. Verify the installation: open Run → Run Configurations. The launch type MPJExpress Application must be listed; Debug Configurations must also list Remote MPJExpress Application.
+
+**Unpacking the MPJ Express and Debugger Packages (Lab 10)**
+
+*Now we perform:* Expanded eclipse.zip, mpj.zip and debugger.zip into separate folders with PowerShell Expand-Archive.  
+*Important (boxed in red):* The Expand-Archive commands, the mpj-v0_44 folder (MPJ_HOME) and the MPJ_Express_Debugger folder.
+
+![Unpacking the MPJ Express and Debugger Packages (Lab 10)](../screenshots/annotated/lab10_img4.png)
+
+**Copying the Debugger JAR into the Eclipse Plugins Directory**
+
+*Now we perform:* Copied MPJ_Express_Debugger_1.0.0.jar into C:\MPJLab\Eclipse\eclipse\plugins and listed the folder to confirm it.  
+*Important (boxed in red):* The copy command with "1 file(s) copied" and the JAR now present in the plugins directory.
+
+![Copying the Debugger JAR into the Eclipse Plugins Directory](../screenshots/annotated/q1_plugin.png)
+
+**Launching the Eclipse IDE (Lab 10)**
+
+*Now we perform:* Started Eclipse IDE for Java Developers after the plugin was copied.  
+*Important (boxed in red):* The Eclipse welcome screen confirms that the IDE starts with the plugin installed.
+
+![Launching the Eclipse IDE (Lab 10)](../screenshots/annotated/lab10_img5.png)
+
+**Opening Run Configurations from the Run Menu**
+
+*Now we perform:* Opened the Run menu of Eclipse to reach the launch configuration dialog.  
+*Important (boxed in red):* The Run Configurations... entry.
+
+![Opening Run Configurations from the Run Menu](../screenshots/annotated/e_runmenu.png)
+
+**MPJExpress Application Listed in Run Configurations**
+
+*Now we perform:* The Run Configurations dialog lists the new launch type, proving that the debugger plugin is loaded.  
+*Important (boxed in red):* MPJExpress Application with the configurations DeviceInfo, HelloWorld, PingPong and ScatterGather.
+
+![MPJExpress Application Listed in Run Configurations](../screenshots/annotated/e_runcfg0.png)
+
