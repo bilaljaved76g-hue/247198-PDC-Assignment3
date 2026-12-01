@@ -188,3 +188,21 @@ Selecting a different thread in the Debug view switches the stack and the Variab
 
 ![Resuming All Threads – Program Completed](../screenshots/annotated/e_q1_resumed.png)
 
+## 1.7 Remote Debugging: Multicore Mode vs Cluster Mode
+
+| Aspect | Multicore mode | Cluster mode |
+|---|---|---|
+| Process model | All ranks are threads of one JVM on the local host. | Each rank is a separate JVM started by the MPJ daemon on a compute node. |
+| Debug endpoint | One host socket port (debug = 8000) for the whole JVM. | One debug port per process, listed in a configuration file. |
+| Eclipse connection | Remote MPJExpress Application, Connection Type = Multicore, Host = localhost, Port = 8000. | Connection Type = Cluster; the plugin reads the configuration file and attaches to every host@port. |
+| Debug view | One debug target with Thread [0] ... Thread [n-1]. | One debug target per process / node. |
+
+The cluster configuration file follows the MPJ Express format machinename@read_port@write_port@rank@debug_port. Each process uses two consecutive communication ports, so the entries for processes on the same node must not overlap, and each process gets its own debug port.
+
+**Cluster Debug Configuration File**
+
+*Now we perform:* Displayed the prepared mpj-debug.conf and the sample local2.conf shipped with MPJ Express, and removed a stale mpjdev.conf.  
+*Important (boxed in red):* The per-process entries with debug ports and the del command that clears mpjdev.conf.
+
+![Cluster Debug Configuration File](../screenshots/annotated/q1_clusterdebug.png)
+
