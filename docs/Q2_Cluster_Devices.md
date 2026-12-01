@@ -30,3 +30,26 @@
 
 ![Running in the Hybrid Configuration with hybdev](../screenshots/annotated/q2_hybdev.png)
 
+## 2.2 Compiling the Native JNI Wrapper (nativempjdev.dll) in Visual Studio
+
+The native device needs a dynamic library that connects MPJ Express to the native MPI. The mandatory Visual Studio steps (Lab 11 manual, Section 2.5.4) are:
+
+1. File → New → Project → Visual C++ → Win32 Project named nativempjdev.
+2. Next → Application type = DLL and tick Empty project → Finish.
+3. Project Properties → C/C++ → General → Additional Include Directories: the JDK include and include\win32 folders and the MS-MPI Inc and Inc\amd64 folders.
+4. Linker → General → Additional Library Directories: the MS-MPI Lib\amd64 folder (use the x64 platform to match the 64-bit JVM).
+5. Linker → Input → Additional Dependencies: add msmpi.lib.
+6. Header Files → Add → Existing Item: the seven *.h files from %MPJ_HOME%\src\mpjdev\natmpjdev\lib.
+7. Source Files → Add → Existing Item: the six *.c files from the same folder (Comm, Group, Intercomm, Intracomm, NativeRecvRequest, NativeSendRequest).
+8. Right-click the project → Build. Copy nativempjdev.dll from x64\Release into %MPJ_HOME%\lib.
+9. Run with mpjrun.bat -np 2 -dev native HelloWorld, or directly: mpiexec -np 2 java -cp "%MPJ_HOME%\lib\mpj.jar;." -Djava.library.path="%MPJ_HOME%\lib" HelloWorld 0 0 native.
+
+**Status on this machine:** MS-MPI and the Visual Studio C++ (Win32/DLL) workload are not installed, so the DLL could not be built here. The screenshot confirms the JNI sources that are added to the project and shows that mpiexec and nativempjdev.dll are not present yet.
+
+**Native Device Sources and Prerequisite Check**
+
+*Now we perform:* Listed the native JNI sources and checked for mpiexec, the MS-MPI folder and nativempjdev.dll.  
+*Important (boxed in red):* The .c/.h files to add in Visual Studio, and the missing MS-MPI/mpiexec and DLL.
+
+![Native Device Sources and Prerequisite Check](../screenshots/annotated/q2_native.png)
+
