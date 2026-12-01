@@ -84,3 +84,30 @@ For this single-PC test cluster the file contains one line: localhost.
 
 ![Daemon Administration Scripts and Halting the Daemon](../screenshots/annotated/q2_daemon_halt.png)
 
+## 2.5 JVM Memory Parameters and Application Arguments
+
+- **JVM options:** written before the class name in mpjrun, e.g. mpjrun.bat -np 2 -Xms256M -Xmx512M DeviceInfo. They are passed to every MPJ process. In Eclipse they go into Arguments → VM arguments.
+- **Application arguments:** written after the class name or -jar file, e.g. ... DeviceInfo a b c. In Eclipse they go into Arguments → Program arguments.
+- **Retrieving them:** String[] appArgs = MPI.Init(args); returns only the user arguments [a, b, c]; the MPJ runtime arguments are removed.
+
+**Passing Heap Limits and Arguments with mpjrun**
+
+*Now we perform:* Ran DeviceInfo with -Xms256M -Xmx512M and the arguments a b c from the command prompt.  
+*Important (boxed in red):* The mpjrun command and each rank reporting max heap = 512 MB and app args = [a, b, c].
+
+![Passing Heap Limits and Arguments with mpjrun](../screenshots/annotated/q2_jvmargs.png)
+
+**Program and VM Arguments in the Eclipse Run Configuration**
+
+*Now we perform:* Entered a b c as program arguments and -Xms256M -Xmx512M as VM arguments for the DeviceInfo configuration.  
+*Important (boxed in red):* The DeviceInfo configuration and both argument fields.
+
+![Program and VM Arguments in the Eclipse Run Configuration](../screenshots/annotated/e_q2_cfg_args.png)
+
+**DeviceInfo Output in Eclipse**
+
+*Now we perform:* Ran the configuration; both ranks read the heap limit and the arguments returned by MPI.Init().  
+*Important (boxed in red):* max heap = 512 MB, app args = [a, b, c] and the Allreduce check.
+
+![DeviceInfo Output in Eclipse](../screenshots/annotated/e_q2_out.png)
+
