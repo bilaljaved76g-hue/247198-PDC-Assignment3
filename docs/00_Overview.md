@@ -6,6 +6,13 @@
 
 The repository contains every program, run script, Eclipse launch configuration, raw and annotated screenshot and this report, pushed with more than 100 readable commit messages.
 
+**Git Repository: Remote, Commit Count and History**
+
+*Now we perform:* Displayed the GitHub remote, the total number of commits and the latest commit messages of the assignment repository.  
+*Important (boxed in red):* The origin URL on GitHub, the commit count (more than 100) and the readable commit messages.
+
+![Git Repository: Remote, Commit Count and History](../screenshots/annotated/q0_git.png)
+
 ## Objective
 
 To set up and debug parallel Java programs in the Eclipse IDE with the MPJ Express Debugger plugin, to configure and administer the MPJ Express cluster devices (niodev, hybdev and native) and daemons, and to implement point-to-point (Ping-Pong) and collective (Scatter/Gather) message passing with MPJ Express.
