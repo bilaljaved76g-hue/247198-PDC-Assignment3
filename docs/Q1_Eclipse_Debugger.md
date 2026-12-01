@@ -92,3 +92,60 @@ Select the class, open Run → Run Configurations, double-click MPJExpress Appli
 - **MPJ Parameters tab:** np = number of processes (4 here), dev = multicore, and MPJ_HOME = C:\MPJLab\MPJ\mpj-v0_44 (the environment path is mandatory; the dialog shows "MPJ_HOME is mandatory").
 - Press Apply, then Run. In the multicore device each MPJ process is a Java thread inside one JVM.
 
+## 1.5 Local Debugging Workflow (debug = 8000)
+
+1. In the MPJ Parameters tab press Add... and create the parameter Name = debug, Value = 8000. The JVM is then started with a JDWP agent that listens on port 8000.
+2. Open the source and place a breakpoint by double-clicking the left ruler (or Ctrl+Shift+B). In DebugDemo the breakpoint is on line 19: int partial = square(me);
+3. Run the configuration. The console prints "Listening for transport dt_socket at address: 8000" and the program waits.
+4. Open Run → Debug Configurations → Remote MPJExpress Application → New. Set Project = 247198JAVA, Connection Type = Multicore, Host = localhost and Port = 8000, then press Debug.
+5. Accept Switch in the Confirm Perspective Switch dialog. The Debug Perspective shows one thread per MPJ process (Thread [0] ... Thread [3]) suspended at the breakpoint, and the Variables view shows me and size for the selected rank.
+
+**Multicore Run Configuration with the debug Parameter**
+
+*Now we perform:* Configured DebugDemo with np = 4, dev = multicore, MPJ_HOME and the extra parameter debug = 8000.  
+*Important (boxed in red):* The DebugDemo configuration, np/dev values and the debug = 8000 parameter.
+
+![Multicore Run Configuration with the debug Parameter](../screenshots/annotated/e_q1_cfg_debug.png)
+
+**Placing a Breakpoint in DebugDemo.java**
+
+*Now we perform:* Placed a line breakpoint on line 19, where every rank calls square(me).  
+*Important (boxed in red):* Line 19 with the breakpoint marker in the ruler.
+
+![Placing a Breakpoint in DebugDemo.java](../screenshots/annotated/e_q1_breakpoint.png)
+
+**Application Waiting for the Debugger on Port 8000**
+
+*Now we perform:* Ran the configuration; MPJ Express started in the multicore configuration and the JVM waits for a debugger.  
+*Important (boxed in red):* "Listening for transport dt_socket at address: 8000".
+
+![Application Waiting for the Debugger on Port 8000](../screenshots/annotated/e_q1_listening.png)
+
+**Remote MPJExpress Application in Debug Configurations**
+
+*Now we perform:* Opened Run → Debug Configurations; the plugin adds the Remote MPJExpress Application launch type.  
+*Important (boxed in red):* Remote MPJExpress Application and the DebugDemo Remote configuration.
+
+![Remote MPJExpress Application in Debug Configurations](../screenshots/annotated/e_q1_debugcfg.png)
+
+**Remote Debug Connection Settings**
+
+*Now we perform:* Set Connection Type = Multicore, Host = localhost and Port = 8000 (the same port as the debug parameter) and pressed Debug.  
+*Important (boxed in red):* The selected configuration, the Multicore connection type and the host/port values.
+
+![Remote Debug Connection Settings](../screenshots/annotated/e_q1_remote.png)
+
+**Switching to the Debug Perspective**
+
+*Now we perform:* The debugger attached and hit the breakpoint, so Eclipse offered to open the Debug Perspective.  
+*Important (boxed in red):* The Confirm Perspective Switch message and the Switch button.
+
+![Switching to the Debug Perspective](../screenshots/annotated/e_q1_switch.png)
+
+**Debug Perspective: Four Process Threads Suspended**
+
+*Now we perform:* All four MPJ processes are suspended at line 19; the stack of Thread [0] and its variables are visible.  
+*Important (boxed in red):* The VM at localhost:8000, Thread [0]–[3] suspended at line 19, the current line and me = 0, size = 4.
+
+![Debug Perspective: Four Process Threads Suspended](../screenshots/annotated/e_q1_suspended.png)
+
