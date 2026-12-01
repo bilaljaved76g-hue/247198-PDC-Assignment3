@@ -6,3 +6,14 @@
 2. **Exchange data:** each process finds its identity (Size, Rank) and communicates with point-to-point or collective calls.
 3. **Exit cleanly:** MPI.Finalize() releases buffers, sockets and threads. Every process must call it, and no MPI call may follow it.
 
+## 3.2 The Six Core MPI Routines
+
+| MPI routine | MPJ Express call | Role |
+|---|---|---|
+| MPI_INIT | MPI.Init(args) | Start the MPI environment; returns the user arguments. |
+| MPI_COMM_SIZE | MPI.COMM_WORLD.Size() | Number of processes in the communicator. |
+| MPI_COMM_RANK | MPI.COMM_WORLD.Rank() | Rank (0 ... size-1) of the calling process. |
+| MPI_SEND | COMM_WORLD.Send(buf, offset, count, type, dest, tag) | Blocking send of count elements to rank dest. |
+| MPI_RECV | COMM_WORLD.Recv(buf, offset, count, type, source, tag) | Blocking receive matching source and tag; returns a Status. |
+| MPI_FINALIZE | MPI.Finalize() | Shut down the MPI environment. |
+
