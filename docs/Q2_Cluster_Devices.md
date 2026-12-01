@@ -65,3 +65,22 @@ compute-0-5
 
 For this single-PC test cluster the file contains one line: localhost.
 
+## 2.4 Managing Daemons Across Compute Nodes
+
+| Command | Purpose |
+|---|---|
+| mpjboot machines | Boot MPJ Express daemons on every node listed in the machines file. |
+| mpjstatus machines | Show whether the daemon is running (with its process id) on each node. |
+| mpjclean machines | Kill all Java processes on the nodes (cleans orphan MPJ processes). |
+| mpjinfo machines | List the Java processes on each node. |
+| mpjhalt machines | Stop the daemons on every node. |
+| mpjdaemon -boot\|-halt\|-status\|-clean\|-info host1 host2 | Same operations on named hosts without a machines file (default: localhost). |
+| mpjdaemon.bat -boot\|-halt\|-status | Windows version; works on localhost only. |
+
+**Daemon Administration Scripts and Halting the Daemon**
+
+*Now we perform:* Displayed the mpjclean and mpjstatus scripts (they call daemonmanager.jar) and halted the Windows daemon.  
+*Important (boxed in red):* The -clean / -status calls, "MPJ Daemon stopped" and "MPJ Daemon is not running".
+
+![Daemon Administration Scripts and Halting the Daemon](../screenshots/annotated/q2_daemon_halt.png)
+
