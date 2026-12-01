@@ -17,3 +17,11 @@
 | MPI_RECV | COMM_WORLD.Recv(buf, offset, count, type, source, tag) | Blocking receive matching source and tag; returns a Status. |
 | MPI_FINALIZE | MPI.Finalize() | Shut down the MPI environment. |
 
+## 3.3 Point-to-Point vs Collective Communication
+
+| Point-to-point | Collective |
+|---|---|
+| Exactly two processes: one sender and one receiver. | All processes of a communicator take part. |
+| Send/Recv (and Isend/Irecv) matched by source, destination and tag. | Bcast, Scatter, Gather, Reduce, Allreduce, Barrier ... no tags. |
+| Programmer controls the order and pairing of messages. | Library uses optimised algorithms (MST/bucket trees in MPJ Express). |
+
