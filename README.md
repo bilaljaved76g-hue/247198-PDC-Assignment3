@@ -5,7 +5,7 @@ Parallel and Distributed Computing Lab (CS-426L), Air University Kharian – Ass
 
 ## Repository link
 
-https://github.com/<your-github-username>/247198-PDC-Assignment3
+https://github.com/bilaljaved76g-hue/247198-PDC-Assignment3
 
 ## Questions
 

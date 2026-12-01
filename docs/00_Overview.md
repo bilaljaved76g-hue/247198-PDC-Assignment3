@@ -2,7 +2,7 @@
 
 ## GitHub Repository
 
-**Repository link:** https://github.com/<your-github-username>/247198-PDC-Assignment3
+**Repository link:** https://github.com/bilaljaved76g-hue/247198-PDC-Assignment3
 
 The repository contains every program, run script, Eclipse launch configuration, raw and annotated screenshot and this report, pushed with more than 100 readable commit messages.
 
