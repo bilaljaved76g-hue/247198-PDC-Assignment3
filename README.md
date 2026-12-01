@@ -62,3 +62,9 @@ mpjdaemon.bat -halt
 
 In Eclipse: Run > Run Configurations > MPJExpress Application, set np, dev = multicore and MPJ_HOME, then Run.
 
+## Results
+
+- Ping-Pong: the counter travels 0 -> 1 -> ... -> 10 between rank 0 and rank 1, then both ranks finalize.
+- Scatter/Gather: root scatters 1..16 in blocks of 4, each rank doubles its block, root gathers `[2, 4, ..., 32]`.
+- Debugging: four MPJ threads suspended at the breakpoint, stepped with F5/F6/F7 and resumed to `Sum of squares = 14`.
+
