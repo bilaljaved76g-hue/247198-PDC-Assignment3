@@ -31,3 +31,7 @@
 - **MPI_COMM_SELF (MPI.COMM_SELF):** contains only the calling process (size 1). Useful for libraries or I/O that must run per process.
 - **MPI_COMM_NULL:** the null/invalid communicator handle. It is returned, for example, to a process that is excluded from a new communicator (Split with MPI.UNDEFINED); in MPJ Express this is represented by a null reference and must not be used for communication.
 
+## 3.5 Architecture Narrative of the Ping-Pong Program
+
+Two processes share a single integer "ball". Process 0 owns the counter and serves it; Process 1 returns it after incrementing. Two tags separate the directions (PING_TAG = 100 for 0 → 1, PONG_TAG = 200 for 1 → 0). Because Send and Recv are blocking, each process waits for the other, so the messages strictly alternate and no race on the counter is possible.
+
