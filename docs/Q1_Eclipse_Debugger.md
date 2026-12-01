@@ -206,3 +206,13 @@ The cluster configuration file follows the MPJ Express format machinename@read_p
 
 ![Cluster Debug Configuration File](../screenshots/annotated/q1_clusterdebug.png)
 
+## 1.8 Resolving Working Directory State Partition Errors in Cluster Execution
+
+In cluster mode every daemon starts its process in a working directory on its own node. If the nodes do not see the same directory (non-shared file system, different paths) or old run files remain there, the processes start with a partitioned, inconsistent state: classes are not found on some nodes, or mpjrun refuses to start with "Another mpjrun module is already running on this machine". These steps resolve it:
+
+1. Delete the stale mpjdev.conf from the directory that holds the main class or JAR (Known Issue 7 of the manual).
+2. Use an identical absolute path on every node or a shared file system (NFS/SMB), so all ranks read the same class files.
+3. On a non-shared file system run mpjrun with the -src switch (e.g. mpjrun.bat -np 2 -dev niodev -src HelloWorld) so the working directory is zipped and shipped to every node.
+4. Restart the runtime: mpjhalt / mpjdaemon -halt, mpjclean to kill orphan Java processes, then mpjboot / mpjdaemon -boot.
+5. Make sure each node's firewall allows the daemon port (40055) and the process ports listed in the configuration file.
+
