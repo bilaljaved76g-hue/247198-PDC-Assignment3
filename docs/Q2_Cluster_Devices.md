@@ -53,3 +53,15 @@ The native device needs a dynamic library that connects MPJ Express to the nativ
 
 ![Native Device Sources and Prerequisite Check](../screenshots/annotated/q2_native.png)
 
+## 2.3 The Cluster Machines File
+
+The machines file is a plain-text file named machines in the working directory (mpj-user). It lists one machine per line as a host name, fully qualified name, IP address or alias. mpjrun, mpjboot, mpjhalt, mpjstatus, mpjclean and mpjinfo read it to know which nodes to contact; ranks are placed on the listed machines in order. Example:
+
+```
+compute-0-2
+compute-0-5
+192.168.1.12
+```
+
+For this single-PC test cluster the file contains one line: localhost.
+
