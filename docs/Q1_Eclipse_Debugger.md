@@ -149,3 +149,42 @@ Select the class, open Run → Run Configurations, double-click MPJExpress Appli
 
 ![Debug Perspective: Four Process Threads Suspended](../screenshots/annotated/e_q1_suspended.png)
 
+## 1.6 Inspecting Process Threads with Step Into, Step Over and Step Return
+
+| Control | Key | What it does in an MPJ program |
+|---|---|---|
+| Step Into | F5 | Executes the current line and enters the called method, e.g. moves from main() into square(int). |
+| Step Over | F6 | Executes the current line completely (including calls) and stops on the next line of the same method. |
+| Step Return | F7 | Runs to the end of the current method and returns to the caller (back to main()). |
+| Resume | F8 | Continues the selected thread or, when the VM node is selected, all MPJ threads. |
+
+Selecting a different thread in the Debug view switches the stack and the Variables view to that rank, so every MPJ process can be inspected independently.
+
+**Step Into (F5) – Entering square(int)**
+
+*Now we perform:* Pressed Step Into on Thread [0]; execution moved from main() into the square() method.  
+*Important (boxed in red):* DebugDemo.square(int) line 35 on top of the stack, the highlighted line and value = 0.
+
+![Step Into (F5) – Entering square(int)](../screenshots/annotated/e_q1_stepinto.png)
+
+**Step Return (F7) – Back in main()**
+
+*Now we perform:* Pressed Step Return; square() finished and control returned to the caller.  
+*Important (boxed in red):* DebugDemo.main(String[]) line 19 again on top of the stack.
+
+![Step Return (F7) – Back in main()](../screenshots/annotated/e_q1_stepreturn.png)
+
+**Step Over (F6) – Moving to the Next Line**
+
+*Now we perform:* Pressed Step Over; line 19 completed and the debugger stopped on line 20.  
+*Important (boxed in red):* main() at line 20 and the new variable partial = 0.
+
+![Step Over (F6) – Moving to the Next Line](../screenshots/annotated/e_q1_stepover.png)
+
+**Resuming All Threads – Program Completed**
+
+*Now we perform:* Selected the VM and pressed Resume; all ranks finished, Reduce summed the squares and both launches terminated.  
+*Important (boxed in red):* The terminated launches (exit value 0) and the output "Sum of squares of all ranks = 14".
+
+![Resuming All Threads – Program Completed](../screenshots/annotated/e_q1_resumed.png)
+
