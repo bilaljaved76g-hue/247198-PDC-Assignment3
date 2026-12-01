@@ -22,3 +22,12 @@ To set up and debug parallel Java programs in the Eclipse IDE with the MPJ Expre
 | Eclipse project | 247198JAVA (HelloWorld, DebugDemo, DeviceInfo, PingPong, ScatterGather) |
 | Assignment folder | C:\MPJLab\247198-PDC-Assignment3 |
 
+## Tasks Performed
+
+1. Question 1: Installed the debugger plugin, created the Eclipse project, configured a multicore run configuration and debugged four MPJ processes with Step Into, Step Over and Step Return.
+2. Question 2: Compared niodev, hybdev and native, documented the Visual Studio build of nativempjdev.dll, wrote the machines file, managed daemons, passed JVM/application arguments and enabled logging.
+3. Question 3: Explained the MPI life cycle, core routines and communicators, and ran a two-process Ping-Pong program in Eclipse.
+4. Question 4: Explained Scatter and Gather with all nine parameters and ran a four-process Scatter/Gather program in Eclipse.
+
+> **Note:** In every screenshot the key evidence is marked with a red rectangle. All screenshots are uncropped full-screen captures.
+
