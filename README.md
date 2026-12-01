@@ -39,3 +39,26 @@ tools/                   annotation helpers
 - MPJ Express 0.44 at `C:\MPJLab\MPJ\mpj-v0_44` (MPJ_HOME)
 - MPJ Express Debugger plugin 1.0.0
 
+## How to run
+
+From the command prompt (multicore):
+
+```
+set MPJ_HOME=C:\MPJLab\MPJ\mpj-v0_44
+set PATH=%MPJ_HOME%\bin;%PATH%
+cd Q3_PingPong
+javac -cp .;%MPJ_HOME%\lib\mpj.jar PingPong.java
+mpjrun.bat -np 2 PingPong
+```
+
+Cluster devices (daemon required):
+
+```
+mpjdaemon.bat -boot
+mpjrun.bat -np 2 -dev niodev DeviceInfo
+mpjrun.bat -np 4 -dev hybdev DeviceInfo
+mpjdaemon.bat -halt
+```
+
+In Eclipse: Run > Run Configurations > MPJExpress Application, set np, dev = multicore and MPJ_HOME, then Run.
+
