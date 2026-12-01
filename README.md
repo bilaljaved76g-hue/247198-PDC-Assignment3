@@ -16,3 +16,20 @@ https://github.com/<your-github-username>/247198-PDC-Assignment3
 | Q3 | MPI life cycle, communicators, Ping-Pong | `Q3_PingPong/` | [docs/Q3_PingPong.md](docs/Q3_PingPong.md) |
 | Q4 | Scatter and Gather | `Q4_ScatterGather/` | [docs/Q4_Scatter_Gather.md](docs/Q4_Scatter_Gather.md) |
 
+## Folder structure
+
+```
+Q1_EclipseDebugger/      HelloWorld, DebugDemo, mpj-debug.conf
+Q2_ClusterDevices/       DeviceInfo, machines file
+Q3_PingPong/             PingPong (point-to-point)
+Q4_ScatterGather/        ScatterGather (collective)
+scripts/                 .bat files used for every command-prompt step
+eclipse-launch-configs/  MPJExpress Application / Remote MPJExpress Application configs
+screenshots/raw/         full-screen captures
+screenshots/annotated/   the same captures with key evidence boxed in red
+screenshots/lab10/       Lab 10 captures reused for Q1
+docs/                    explanation of every question
+report/                  final Word report
+tools/                   annotation helpers
+```
+
