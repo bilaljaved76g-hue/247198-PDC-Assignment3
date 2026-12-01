@@ -57,3 +57,30 @@
 
 ![MPJExpress Application Listed in Run Configurations](../screenshots/annotated/e_runcfg0.png)
 
+## 1.3 Creating the Java Project and Linking mpj.jar
+
+1. File → New → Java Project, enter the name 247198JAVA and press Next (not Finish) to open Java Settings.
+2. On the Libraries tab choose Add External JARs... and select %MPJ_HOME%\lib\mpj.jar, then press Finish.
+3. Right-click src → New → Class to add the MPJ programs (HelloWorld, DebugDemo, DeviceInfo, PingPong, ScatterGather). Every program imports mpi.* and starts with MPI.Init(args).
+
+**Creating the Java Project 247198JAVA (Lab 10)**
+
+*Now we perform:* Entered the project name and pressed Next so the Java Settings page opens.  
+*Important (boxed in red):* The project name 247198JAVA and the Next > button.
+
+![Creating the Java Project 247198JAVA (Lab 10)](../screenshots/annotated/lab10_img7.png)
+
+**Linking the External mpj.jar Library (Lab 10)**
+
+*Now we perform:* Added mpj.jar from C:\MPJLab\MPJ\mpj-v0_44\lib through Add External JARs.  
+*Important (boxed in red):* The Add External JARs... button and the mpj.jar entry on the build path.
+
+![Linking the External mpj.jar Library (Lab 10)](../screenshots/annotated/lab10_img8.png)
+
+**Project Structure in the Package Explorer**
+
+*Now we perform:* Refreshed the project; all five MPJ programs compile without errors.  
+*Important (boxed in red):* The 247198JAVA project with its source files.
+
+![Project Structure in the Package Explorer](../screenshots/annotated/e_03.png)
+
