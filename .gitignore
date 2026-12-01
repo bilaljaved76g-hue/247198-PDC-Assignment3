@@ -1,0 +1,5 @@
+# compiled classes and MPJ runtime files
+*.class
+mpjdev.conf
+mpjrun.log
+logs/
